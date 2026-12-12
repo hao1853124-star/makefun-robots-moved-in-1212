@@ -42,6 +42,11 @@ def validate(line: str) -> list[str]:
         bad.append("the takeover needs a specific household gadget")
     if len(line.split()) < 8:
         bad.append("too short to set up and land a turn")
+    if "\t" in line:
+        bad.append("must not contain tabs")
+    words = low.split()
+    if any(a == b for a, b in zip(words, words[1:])):
+        bad.append("must not repeat a word back to back")
     return bad
 
 
